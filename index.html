@@ -5,49 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grammar Trainer</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            padding: 20px;
-        }
-        .topic {
-            margin-bottom: 30px;
-        }
-        .topic h2 {
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        .exercise {
-            margin-bottom: 20px;
-        }
-        .question {
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-        .opts label {
-            display: block;
-            margin: 5px 0;
-        }
-        .input-field {
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        .correct {
-            color: green;
-        }
-        .incorrect {
-            color: red;
-        }
-        .explanation {
-            margin-bottom: 20px;
-        }
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; color: #333; }
+        .container { max-width: 800px; margin: auto; }
+        .topic { margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .topic h2 { margin-top: 0; color: #222; }
+        .explanation { background: #f9f9f9; padding: 15px; border-left: 4px solid #4a90e2; margin-bottom: 20px; }
+        .exercise { margin-bottom: 20px; }
+        .question-text { font-size: 18px; margin-bottom: 10px; }
+        .opts label { display: block; margin: 5px 0; cursor: pointer; }
+        .input-wrapper { display: inline-block; }
+        .input-field { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 150px; font-size: 16px; }
+        .correct { border-color: #2ecc71; color: #2ecc71; font-weight: bold; }
+        .incorrect { border-color: #e74c3c; color: #e74c3c; font-weight: bold; }
+        button { background: #4a90e2; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #357abd; }
+        .result-msg { margin-top: 10px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -61,10 +33,9 @@
                 <p>Use Past Simple for main actions and Past Perfect for actions that happened before.</p>
             </div>
             
-            <!-- Упражнение A -->
             <div class="exercise">
                 <h3>Exercise A: Choose the correct answer</h3>
-                <div class="question">
+                <div class="question-text">
                     Once glasses were invented, people ... do a lot more.
                 </div>
                 <div class="opts">
@@ -73,13 +44,11 @@
                 </div>
             </div>
             
-            <!-- Упражнение B -->
             <div class="exercise">
                 <h3>Exercise B: Fill in the blank</h3>
-                <div class="question">
-                    She felt much better because she ___ two painkillers an hour earlier.
+                <div class="question-text">
+                    She felt much better because she <span id="q2-input-container" class="input-wrapper"><input type="text" class="input-field" id="q2"></span> two painkillers an hour earlier.
                 </div>
-                <input type="text" class="input-field" name="q2">
             </div>
         </div>
 
@@ -89,35 +58,112 @@
             <div class="explanation">
                 <p>When reporting, shift tenses back in time: Present Simple → Past Simple, Present Perfect → Past Perfect.</p>
             </div>
-            <!-- Здесь будут упражнения по теме -->
-        </div>
-
-        <!-- Остальные темы -->
-        <!-- 
-        <div class="topic">
-            <h2>Тема 3</h2>
-            <div class="explanation">
-                <p>Объяснение правила</p>
+            <div class="exercise">
+                <h3>Exercise C: Choose the correct answer</h3>
+                <div class="question-text">
+                    He said that he ... to the party yesterday.
+                </div>
+                <div class="opts">
+                    <label><input type="radio" name="q3" value="went"> went</label>
+                    <label><input type="radio" name="q3" value="has gone"> has gone</label>
+                </div>
             </div>
-            <!-- Структура упражнений -->
+            <div class="exercise">
+                <h3>Exercise D: Fill in the blank</h3>
+                <div class="question-text">
+                    She told me that she <span id="q4-input-container" class="input-wrapper"><input type="text" class="input-field" id="q4"></span> the letter already.
+                </div>
+            </div>
         </div>
-        -->
 
+        <!-- Тема 3: Conditionals -->
+        <div class="topic">
+            <h2>Conditionals</h2>
+            <div class="explanation">
+                <p>First conditional: If + Present Simple, ... will + base verb. Second conditional: If + Past Simple, ... would + base verb.</p>
+            </div>
+            <div class="exercise">
+                <h3>Exercise E: Choose the correct answer</h3>
+                <div class="question-text">
+                    If it rains tomorrow, we ... the picnic.
+                </div>
+                <div class="opts">
+                    <label><input type="radio" name="q5" value="will cancel"> will cancel</label>
+                    <label><input type="radio" name="q5" value="would cancel"> would cancel</label>
+                </div>
+            </div>
+            <div class="exercise">
+                <h3>Exercise F: Fill in the blank</h3>
+                <div class="question-text">
+                    If I were you, I <span id="q6-input-container" class="input-wrapper"><input type="text" class="input-field" id="q6"></span> talk to him.
+                </div>
+            </div>
+        </div>
     </div>
 
+    <button onclick="checkAnswers()">Check Answers</button>
+    <div id="result" class="result-msg"></div>
+
     <script>
-        // Основная логика проверки
         function checkAnswers() {
             const answers = {
                 q1: 'could',
-                q2: 'had taken'
+                q2: 'had taken',
+                q3: 'went',
+                q4: 'had written',
+                q5: 'will cancel',
+                q6: 'would'
             };
             
+            let allCorrect = true;
+            let resultText = '';
+
             // Проверка радио-кнопок
-            function checkRadio(name, correct) {
-                const inputs = document.getElementsByName(name);
-                for(let i = 0; i < inputs.length; i++) {
-                    if(inputs[i].checked) {
-                        if(inputs[i].value === correct) {
-                            inputs[i].parentNode.classList.add('correct');
+            for (let key in answers) {
+                if (key.startsWith('q') && !key.endsWith('2') && !key.endsWith('4') && !key.endsWith('6')) {
+                    const inputs = document.getElementsByName(key);
+                    let isCorrect = false;
+                    for (let i = 0; i < inputs.length; i++) {
+                        if (inputs[i].checked && inputs[i].value === answers[key]) {
+                            isCorrect = true;
+                            inputs[i].parentNode.style.color = 'green';
+                            inputs[i].parentNode.style.fontWeight = 'bold';
                         } else {
+                            inputs[i].parentNode.style.color = 'black';
+                            inputs[i].parentNode.style.fontWeight = 'normal';
+                        }
+                    }
+                    if (!isCorrect) {
+                        allCorrect = false;
+                        resultText += `Question \${key} is incorrect. `;
+                    }
+                }
+            }
+
+            // Проверка текстовых полей
+            const textFields = ['q2', 'q4', 'q6'];
+            textFields.forEach(id => {
+                const input = document.getElementById(id);
+                const container = document.getElementById(id + '-input-container');
+                const value = input.value.trim().toLowerCase();
+                if (value === answers[id].toLowerCase()) {
+                    input.className = 'input-field correct';
+                } else {
+                    input.className = 'input-field incorrect';
+                    allCorrect = false;
+                    resultText += `Question \${id} is incorrect. `;
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+            if (allCorrect) {
+                resultDiv.textContent = 'All answers are correct! Great job!';
+                resultDiv.style.color = 'green';
+            } else {
+                resultDiv.textContent = resultText;
+                resultDiv.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
