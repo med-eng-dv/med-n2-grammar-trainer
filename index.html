@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Grammar Trainer — 8 тем</title>
+<style>
+:root{
+  --green:#1a7f37;--greenbg:#e7f4ec;--red:#c0392b;--redbg:#fbeeea;
+  --teal:#2b7a78;--tealdark:#1f5f5d;--tealbg:#e6f2f1;
+  --bg:#f2f7f6;--card:#fff;--line:#dfe7e5;--muted:#6b7c7a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#233330;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 40px}
+header.top{background:linear-gradient(135deg,#1f5f5d,#2b7a78);color:#fff;padding:26px 0 18px}
+header.top .wrap{padding-bottom:0}
+header.top h1{margin:0;font-size:22px;font-weight:600}
+header.top .sub{font-size:13px;opacity:.85;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;white-space:nowrap;color:#2b4a47;text-align:left;transition:all .15s}
+.tab small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.tab.active small{color:#d7ece9}
+.tab .pbar{height:4px;border-radius:2px;background:#e3ece9;margin-top:6px;overflow:hidden;min-width:80px}
+.tab .pbar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.tab.active .pbar{background:#4fa09b}
+.tab.active .pbar i{background:#fff}
+.totals{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;font-size:14px;color:#4b5f5c}
+.totals b{color:var(--tealdark)}
+.note{font-size:12.5px;color:#6b7c7a;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 6px}
+.expl-box{background:var(--tealbg);border-left:4px solid var(--teal);border-radius:8px;padding:12px 16px;font-size:14.5px;margin:10px 0 20px}
+.expl-box b{color:var(--tealdark)}
+.expl-box i{color:#3d5b58}
+.section{margin-bottom:10px}
+.section .head{margin:6px 0 2px}
+.section h2{margin:0;font-size:20px}
+.section .ru{color:var(--muted);font-size:14px;margin-bottom:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(31,95,93,.06)}
+.ex h3{margin:0 0 14px;font-size:16px;color:var(--tealdark)}
+.item{padding:10px 12px;border-radius:8px;margin-bottom:10px;border:1px solid transparent}
+.item.ok{background:var(--greenbg);border-color:#b9dcc6}
+.item.bad{background:var(--redbg);border-color:#eec4bb}
+.item .num{color:#9db3af;margin-right:6px;font-size:13px}
+.item input.gap{border:none;border-bottom:2px solid #b5c6c2;background:transparent;font:inherit;padding:1px 4px;width:170px;outline:none;min-width:90px}
+.item input.gap:focus{border-bottom-color:var(--teal)}
+.item.ok input.gap{border-bottom-color:var(--green);color:var(--green);font-weight:600}
+.item.bad input.gap{border-bottom-color:var(--red);color:var(--red);font-weight:600}
+.item.revealed input.gap{color:#5a6b68;font-weight:600;border-bottom-color:#9db3af}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts label{border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;background:#fff}
+.item.ok .opts label.sel{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:600}
+.item.bad .opts label.sel{background:var(--redbg);border-color:var(--red);color:var(--red);font-weight:600}
+.item.revealed .opts label.sel{background:#eef2f1;border-color:#9db3af;color:#5a6b68;font-weight:600}
+.explanation{margin-top:8px;font-size:13.5px;background:#fbf7e8;border-left:3px solid #d9b44a;padding:8px 12px;border-radius:6px;display:none}
+.item.bad .explanation,.item.revealed .explanation{display:block}
+.score{font-weight:600;margin-top:6px;font-size:14px}
+.btns{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 16px;font-size:14px;cursor:pointer;color:#2b4a47}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button:hover{filter:brightness(.96)}
+.theme-score{font-size:14px;color:var(--tealdark);margin:4px 0 20px}
+footer{color:#8aa19d;font-size:12px;margin:26px 0 10px}
+@media(max-width:600px){
+  header.top h1{font-size:18px}
+  .ex{padding:14px}
+  .item input.gap{width:120px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>&#129658; Grammar Trainer</h1>
+    <div class="sub">8 тем &middot; по мотивам Grammar reference (Raymond Murphy, English Grammar in Use, 5th ed.)</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="totals" id="totals"></div>
+  <div class="note">Упражнения составлены по грамматике раздела Grammar reference и в духе заданий Murphy. Выберите ответ или введите его и нажмите «Проверить» (Enter в текстовом поле тоже проверяет). После неверного ответа появится объяснение правила. Кнопка «Ответы» покажет верные варианты.</div>
+  <div id="content"></div>
+  <footer>Все объяснения — краткие пересказы правил Grammar reference; примеры составлены для тренажёра. Прогресс хранится локально (localStorage) в вашем браузере.</footer>
+</div>
+<script>
+var SECTIONS = [{"id": 1, "ico": "\ud83d\udd52", "title": "Narrative tenses", "ru": "Повествовательные времена", "expl": "<p><b>Present Perfect Simple</b> — <i>have/has + V3</i>. Недавнее действие или его результат, важный сейчас: <i>The patient has just been referred to a different department.</i></p>\n<p><b>Past Simple</b> — завершённое действие в прошлом: <i>It categorised her as a non-emergency.</i></p>\n<p><b>Past Continuous</b> — <i>was/were + V-ing</i>: процесс в определённый момент прошлого; часто с <i>when / while</i>: <i>The patient deteriorated while the doctors were calling for an ambulance.</i></p>\n<p><b>Past Perfect</b> — <i>had + V3</i>: действие, которое произошло <b>раньше</b> другого действия в прошлом: <i>He had stopped bleeding by the time he reached the hospital.</i></p>", "ex": [{"title": "A. Выберите правильное время", "type": "choice", "items": [{"q": "While the nurse ___ the patient's chart, the doctor arrived.", "opts": ["checked", "was checking"], "c": 1, "e": "Действие шло в процессе, когда произошло другое past-событие (the doctor arrived) — нужен Past Continuous: was/were + -ing. Маркеры — when, while."}, {"q": "The ambulance ___ before the patient stopped bleeding.", "opts": ["had arrived", "arrived"], "c": 0, "e": "Одно прошлое действие произошло раньше другого (before) — Past Perfect: had + V3. Past Simple не показывает, что именно было первым."}, {"q": "The patient ___ just been referred to a different department.", "opts": ["has", "was"], "c": 0, "e": "«Только что» (just) и результат, важный сейчас, — Present Perfect: has/have + V3."}, {"q": "She felt much better because she ___ two painkillers an hour earlier.", "opts": ["took", "had taken"], "c": 1, "e": "Приём таблеток случился раньше («an hour earlier»), чем прошлое событие в главном предложении, — Past Perfect: had + V3."}, {"q": "I ___ the consultant yesterday morning.", "opts": ["saw", "have seen"], "c": 0, "e": "Есть конкретное указание прошедшего времени (yesterday morning) — только Past Simple. Present Perfect с точным временем в прошлом не используется."}, {"q": "Don't worry about the scan — I ___ it already.", "opts": ["have booked", "booked"], "c": 0, "e": "«already» + результат, важный сейчас, — Present Perfect: have booked."}]}, {"title": "B. Поставьте глагол в правильную форму", "type": "gap", "items": [{"q": "The nurse ___ (check) the patient's blood pressure when the alarm went off.", "a": ["was checking"], "e": "Процесс, прерванный другим past-событием (when the alarm went off), — Past Continuous: was + checking."}, {"q": "By the time the paramedics arrived, the bleeding ___ (already / stop).", "a": ["had already stopped"], "e": "К моменту прибытия парамедиков кровотечение уже остановилось — Past Perfect: had + already + V3."}, {"q": "She ___ (break) her arm last week, so she can't write at the moment.", "a": ["broke"], "e": "Завершённое действие с точным временем (last week) — Past Simple."}, {"q": "I ___ (never / see) such a complicated fracture before.", "a": ["have never seen", "'ve never seen"], "e": "Опыт до настоящего момента с never … before — Present Perfect: have never + V3."}, {"q": "While we ___ (wait) for the results, the consultant explained the procedure.", "a": ["were waiting"], "e": "Длительный процесс на фоне другого past-события — Past Continuous: were + waiting (после while)."}, {"q": "The patient ___ (just / be) referred for a second opinion.", "a": ["has just been"], "e": "Только что произошедшее действие, актуальное сейчас, — Present Perfect Passive: has just been + V3."}]}]}, {"id": 2, "ico": "\ud83d\udcac", "title": "Reported speech", "ru": "Косвенная речь", "expl": "<p>При пересказе время сдвигается на шаг назад: <b>Present Simple → Past Simple; Present Continuous → Past Continuous; Present Perfect → Past Perfect; Past Simple → Past Perfect.</b> Модальные: <i>must → had to, can → could, will → would.</i></p>\n<p><b>Say</b> (без указания адресата или с <i>to</i>) vs <b>tell</b> + объектное местоимение (<i>He told me to take…</i>). Приказы: <i>tell + (not) to + инфинитив.</i></p>\n<p><b>Вопросы:</b> да/нет — <i>ask + if/whether</i>; wh-вопрос — вопросительное слово; в обоих случаях прямой порядок слов: <i>The doctor asked if she was in a lot of pain. She asked where Miss Johnson's medical notes were.</i></p>", "ex": [{"title": "A. Выберите правильный вариант пересказа", "type": "choice", "items": [{"q": "“The treatment is temporary.” — She said that the treatment ___ temporary.", "opts": ["is", "was"], "c": 1, "e": "При пересказе время сдвигается назад: Present Simple (is) → Past Simple (was)."}, {"q": "“I have been referred to a different department.” — He said that he ___ to a different department.", "opts": ["had been referred", "has been referred"], "c": 0, "e": "Present Perfect в прямой речи → Past Perfect в косвенной: had been referred."}, {"q": "“You must take the tablets twice a day.” — She said I ___ take the tablets twice a day.", "opts": ["must", "had to"], "c": 1, "e": "must в косвенной речи → had to (can → could, will → would — по той же логике)."}, {"q": "“Are you in a lot of pain?” — The doctor asked ___ in a lot of pain.", "opts": ["if I was", "was I"], "c": 0, "e": "В косвенном вопросе — прямой порядок слов: ask + if/whether + подлежащее + сказуемое. «Was I» — порядок прямого вопроса, так нельзя."}, {"q": "“Where are Miss Johnson's medical notes?” — She asked where Miss Johnson's medical notes ___.", "opts": ["were", "are"], "c": 0, "e": "wh-вопрос: вопросительное слово + прямой порядок слов (не инверсия), время сдвигается: are → were."}, {"q": "“Don't lift heavy objects.” — She told me ___ heavy objects.", "opts": ["not to lift", "don't lift"], "c": 0, "e": "Запрет в косвенной речи: tell + объект + not to + инфинитив. «Don't lift» — форма прямой речи."}, {"q": "“Take one tablet after every meal.” — He told me ___ one tablet after every meal.", "opts": ["take", "to take"], "c": 1, "e": "Приказ в косвенной речи: tell + объект + to + инфинитив: told me to take."}]}, {"title": "B. Переведите в косвенную речь", "type": "gap", "items": [{"q": "“The patient is responding well to treatment.” — The doctor said that the patient ___ (respond) well to treatment.", "a": ["was responding"], "e": "Present Continuous → Past Continuous: was responding."}, {"q": "“I never smoked.” — Mr Marks told the nurse that he ___ (never / smoke).", "a": ["had never smoked"], "e": "Past Simple → Past Perfect: had never smoked. Заметьте: tell используется с объектом — told the nurse."}, {"q": "“I will come back tomorrow.” — She said she ___ (come) back the next day.", "a": ["would come", "'d come"], "e": "will → would. Слова времени тоже сдвигаются: tomorrow → the next day."}, {"q": "“Do you feel dizzy?” — The nurse asked ___ dizzy.", "a": ["if i felt", "whether i felt", "if i feel", "whether i feel"], "e": "yes/no-вопрос: ask + if/whether + прямой порядок слов; время сдвигается: feel → felt. Основной ответ — «if I felt»."}, {"q": "“Can you walk unaided?” — The physiotherapist asked ___ walk unaided.", "a": ["if i could", "whether i could", "if i can", "whether i can"], "e": "can → could при сдвиге; порядок слов прямой: if I could walk (не «could I walk»)."}, {"q": "“Don't smoke before the operation.” — The surgeon told me ___ smoke before the operation.", "a": ["not to"], "e": "Отрицательный приказ: told me not to + инфинитив."}]}]}, {"id": 3, "ico": "\ud83d\udca1", "title": "Modals and expressions for giving advice", "ru": "Советы и рекомендации", "expl": "<p><b>You ought to / should + инфинитив</b> — обычный совет; отрицание: <i>You ought not to smoke. / You shouldn't smoke.</i></p>\n<p><b>You'd better + инфинитив</b> — сильный совет (<i>You'd better see your doctor straight away</i>). <b>You may want to + инфинитив</b> — вежливая рекомендация. <b>It's (always) a good idea (not) to + инфинитив.</b> <b>Try (not) to + инфинитив.</b></p>\n<p><b>If I were you, I'd + инфинитив</b> — совет от первого лица (<i>I'd cut down on caffeine if I were you</i>).</p>", "ex": [{"title": "A. Выберите правильный вариант", "type": "choice", "items": [{"q": "You ___ take folic acid every day during pregnancy.", "opts": ["ought", "should to"], "c": 0, "e": "Ought to и should + инфинитив — обе формулы совета. После should частица to не нужна: You should take…"}, {"q": "You ___ smoke during pregnancy.", "opts": ["ought not to", "ought to not"], "c": 0, "e": "Отрицание ставится перед to: ought not to + инфинитив (= shouldn't)."}, {"q": "You ___ better see your doctor straight away if you start bleeding.", "opts": ["'d", "will"], "c": 0, "e": "You'd better = you had better + инфинитив — сильный совет. «Will better» не существует."}, {"q": "You ___ want to avoid strenuous activity for the first week.", "opts": ["may", "must"], "c": 0, "e": "You may want to + инфинитив — вежливая рекомендация, «возможно, вам захочется». Must был бы приказом, а не мягким предложением."}, {"q": "It's always a good idea ___ a balanced diet.", "opts": ["to have", "having"], "c": 0, "e": "После it's a good idea — инфинитив с to: a good idea (not) to do sth."}, {"q": "___ cut down on caffeine if I were you.", "opts": ["I'd", "I'll"], "c": 0, "e": "Совет от первого лица: If I were you, I'd (= I would) + инфинитив."}, {"q": "Try ___ push until I tell you to.", "opts": ["not to", "don't"], "c": 0, "e": "Try (not) to + инфинитив: «старайся не толкать». После try отрицание — not, а не don't."}]}, {"title": "B. Вставьте пропущенное слово", "type": "gap", "items": [{"q": "This is urgent — you ___ see your doctor straight away. (you'd better)", "a": ["'d better", "had better"], "e": "You'd better (you had better) + инфинитив — «тебе лучше», сильный совет."}, {"q": "You ___ to take folic acid every day. (начните с ought)", "a": ["ought"], "e": "ought to + инфинитив: You ought to take…"}, {"q": "If ___ you, I'd cut down on caffeine.", "a": ["i were", "i was"], "e": "If I were you — устойчивая формула совета; книжный вариант — were для всех лиц, was — разговорный."}, {"q": "It's a good idea ___ (drink) plenty of water.", "a": ["to drink"], "e": "a good idea + to + инфинитив: a good idea to drink."}, {"q": "Try ___ (not / worry) too much about the results.", "a": ["not to worry"], "e": "Try not to + инфинитив: «старайся не беспокоиться»."}, {"q": "You ___ want to book a follow-up appointment. (may)", "a": ["may"], "e": "You may want to + инфинитив — мягкая, вежливая рекомендация."}]}]}, {"id": 4, "ico": "\u2797", "title": "Mathematical expressions", "ru": "Математические выражения", "expl": "<p><b>Multiply X by Y</b> (повелительная форма) / <b>X multiplied by Y is Z</b>: 4 multiplied by 10 is 40.</p>\n<p><b>Divide X by Y</b> / <b>X divided by Y is Z</b>: 126 divided by 3 is 42.</p>\n<p><b>Subtract X from Y</b> — «вычесть X из Y»: порядок меняется! <b>Add X to Y</b> / <b>X added to Y is Z</b>: 47.5 added to 36.3 is 78.</p>\n<p>Вместо <i>is</i> в результатах: <b>equals, gives, makes</b> (ед. число): <i>Three quarters plus one eighth makes a total of seven eighths.</i></p>", "ex": [{"title": "A. Выберите правильную форму", "type": "choice", "items": [{"q": "___ 4 by 10 is 40.", "opts": ["Multiply", "Multiplied"], "c": 0, "e": "Повелительная форма: Multiply X by Y. Без подлежащего, глагол в начальной форме."}, {"q": "4 ___ by 10 is 40.", "opts": ["multiplied", "multiply"], "c": 0, "e": "Когда число — подлежащее: X multiplied by Y is Z."}, {"q": "126 ___ by 3 is 42.", "opts": ["divided", "dividing"], "c": 0, "e": "X divided by Y is Z — та же схема, что и с multiplied."}, {"q": "What do you get when you ___ 22.5 from 112.5?", "opts": ["subtract", "subtract from"], "c": 0, "e": "Subtract X from Y. Слово from уже есть в предложении — после глагола идёт только вычитаемое."}, {"q": "47.5 ___ to 36.3 is 78.", "opts": ["added", "add"], "c": 0, "e": "X added to Y is Z. Вариант «X add to Y» грамматически неверен."}, {"q": "Three quarters plus one eighth ___ a total of seven eighths.", "opts": ["makes", "make"], "c": 0, "e": "equals / gives / makes употребляются в единственном числе: результат «делает» одну сумму."}]}, {"title": "B. Вставьте предлог или слово", "type": "gap", "items": [{"q": "Multiply 3 ___ 4.", "a": ["by"], "e": "multiply X <b>by</b> Y — умножить X на Y."}, {"q": "Divide 126 ___ 3.", "a": ["by"], "e": "divide X <b>by</b> Y — разделить X на Y."}, {"q": "Subtract 9 ___ 25.5.", "a": ["from"], "e": "subtract X <b>from</b> Y — «вычесть 9 из 25.5»; результат равен Y − X, порядок чисел меняется."}, {"q": "Add 47.5 ___ 36.3.", "a": ["to"], "e": "add X <b>to</b> Y — прибавить X к Y."}, {"q": "3 ___ 4 is 12.", "a": ["times", "multiplied by"], "e": "Разговорный способ умножения: 3 times 4 is 12 (= 3 multiplied by 4)."}, {"q": "12.5 ___ 25.5 is 38.", "a": ["plus", "added to"], "e": "plus / added to — сложение: 12.5 plus 25.5 is 38."}]}]}, {"id": 5, "ico": "\ud83d\udcaa", "title": "Ability", "ru": "Способность (can, could, be able to, manage to)", "expl": "<p><b>can/can't + инфинитив</b> — способность в настоящем: <i>Can you see the letters on the bottom line of the chart?</i></p>\n<p><b>could/couldn't + инфинитив</b> — общая способность в прошлом: <i>Before glasses became widespread, many people couldn't work long hours.</i></p>\n<p><b>be able to + инфинитив</b> — для остальных времён и форм (у can их нет): <i>will be able to, has been able to, had been able to, wasn't able to.</i> Конкретное достижение в прошлом — <b>was able to / managed to</b> (= «удалось»).</p>", "ex": [{"title": "A. Выберите правильный вариант", "type": "choice", "items": [{"q": "After the surgery I ___ to play football again.", "opts": ["was able", "could"], "c": 0, "e": "Конкретное разовое достижение в прошлом («сумел сыграть») — was able to (= managed to). Could описывает общую способность, а не единичное достижение."}, {"q": "Once glasses were invented, people ___ do a lot more.", "opts": ["could", "can"], "c": 0, "e": "Общая способность в прошлом — could + инфинитив. Can — только настоящее."}, {"q": "He ___ to give you the results until Thursday.", "opts": ["won't be able", "won't can"], "c": 0, "e": "У can нет формы будущего и инфинитива — вместо неё be able to: won't be able to."}, {"q": "She has never been able to play football since the injury, but she's ___ able to do gentle exercise.", "opts": ["now", "was"], "c": 0, "e": "be able to во всех временах: is able to — способность в настоящем; has been able to — с прошлого по настоящее время."}, {"q": "Before glasses became widespread, many people ___ work long hours.", "opts": ["couldn't", "can't"], "c": 0, "e": "Отсутствие общей способности в прошлом — couldn't + инфинитив."}, {"q": "I'm not ___ to read for more than ten minutes.", "opts": ["able", "can"], "c": 0, "e": "После not используется able: I'm not able to… (не «I'm not can»)."}]}, {"title": "B. Вставьте правильную форму", "type": "gap", "items": [{"q": "After the surgery I ___ (play) football again. (was able to / managed)", "a": ["was able to play", "managed to play"], "e": "Конкретное достижение в прошлом: was able to / managed to + инфинитив."}, {"q": "He ___ (give) you the results until Thursday. (be able to, будущее)", "a": ["won't be able to give", "will not be able to give"], "e": "Будущее: won't be able to + инфинитив (формы will can не существует)."}, {"q": "She ___ (never / be able to) do any close-up work before she had surgery.", "a": ["had never been able to do", "hadn't been able to do", "had not been able to do"], "e": "Past Perfect от be able to: had (never) been able to — способность до момента в прошлом."}, {"q": "I'm not ___ (read) for more than ten minutes.", "a": ["able to read"], "e": "am/is/are + not able to + инфинитив: I'm not able to read."}, {"q": "We ___ (see) the letters without glasses in the past. (couldn't)", "a": ["couldn't see", "could not see"], "e": "couldn't + инфинитив — отсутствие способности в прошлом."}, {"q": "He ___ (open) the jar without help. (managed)", "a": ["managed to open"], "e": "manage to + инфинитив = «удалось» — альтернатива was able to для конкретного достижения."}]}]}, {"id": 6, "ico": "\ud83c\udfa8", "title": "Modifying an adjective", "ru": "Усиление прилагательных", "expl": "<p>Наречия степени ставятся перед прилагательным, усиливая или ослабляя его.</p>\n<p><b>Градируемые</b> прилагательные (качество может быть больше или меньше): <i>a bit, a little, slightly, rather, quite, fairly, pretty, very, really.</i></p>\n<p><b>Неградируемые</b> (абсолютные качества): <i>absolutely, completely, really, totally, utterly</i> — с ними very не употребляется (<i>absolutely fantastic</i>, но не «very fantastic»).</p>\n<p>Со <b>сравнительной</b> степенью: <i>much, a lot, far, a little, a bit, slightly, very much</i> + сравнительная. С <b>превосходной</b>: <i>easily, by far</i> + превосходная (<i>easily the worst pain</i>).</p>", "ex": [{"title": "A. Выберите правильное наречие", "type": "choice", "items": [{"q": "The pain has become ___ worse recently.", "opts": ["a bit", "a bit of"], "c": 0, "e": "Наречие степени идёт прямо перед прилагательным: a bit worse. «A bit of» употребляется перед существительным, не перед прилагательным."}, {"q": "The area is ___ less sore now.", "opts": ["slightly", "very"], "c": 0, "e": "Со сравнительной степенью (less sore, worse) используются a bit, a little, slightly, much, a lot, far. Very к сравнительной степени не ставится."}, {"q": "It was ___ the worst pain I'd ever experienced.", "opts": ["easily", "very"], "c": 0, "e": "С превосходной степенью: easily / by far + the worst."}, {"q": "This is ___ the most complicated case I've come across.", "opts": ["by far", "very"], "c": 0, "e": "by far + превосходная степень — «безусловно самый…». very + superlative — ошибка."}, {"q": "The hospital's standard of care is ___ fantastic.", "opts": ["absolutely", "very"], "c": 0, "e": "fantastic — неградируемое прилагательное: только absolutely (really, totally), не very."}, {"q": "The wound is ___ better.", "opts": ["very much", "very"], "c": 0, "e": "better — сравнительная степень; усилители для неё: much, a lot, far, very much."}]}, {"title": "B. Вставьте very или absolutely", "type": "gap", "items": [{"q": "The standard of care was ___ fantastic.", "a": ["absolutely"], "e": "fantastic — неградируемое прилагательное: только absolutely."}, {"q": "The consultant was ___ good with children.", "a": ["very"], "e": "good — градируемое прилагательное: very (really), но не absolutely."}, {"q": "The scan results were ___ terrible.", "a": ["absolutely"], "e": "terrible — неградируемое (качество уже предельное): absolutely terrible."}, {"q": "I'm ___ satisfied with the treatment.", "a": ["very"], "e": "satisfied — градируемое: very satisfied."}, {"q": "The waiting room was ___ packed.", "a": ["absolutely"], "e": "packed — неградируемое («битком»): absolutely packed."}, {"q": "The scar is ___ visible now.", "a": ["very"], "e": "visible — градируемое: very visible."}]}]}, {"id": 7, "ico": "\ud83d\udd24", "title": "Articles", "ru": "Артикли", "expl": "<p><b>Исчисляемое в ед. числе</b> при первом упоминании — <i>a/an</i>: a biopsy, an operation. <b>Множественное число</b> и <b>неисчисляемые</b> существительные (cancer, damage, chemotherapy) при первом упоминании — без артикля: <i>There were sores on his leg. I had two courses of chemotherapy last year.</i></p>\n<p><b>The</b> — когда понятно, о каком именно предмете/веществе речь (второе упоминание или конкретизация): <i>We found a tumour. The tumour is rather large.</i> Без артикля, если речь о явлении в целом: <i>Cancer is more common in older people.</i></p>", "ex": [{"title": "A. Выберите артикль («—» = без артикля)", "type": "choice", "items": [{"q": "He had ___ biopsy because there were sores on his leg.", "opts": ["a", "—"], "c": 0, "e": "Исчисляемое в ед. числе при первом упоминании — a/an (biopsy начинается с согласного звука → a)."}, {"q": "She never used ___ chemotherapy last year.", "opts": ["the", "—"], "c": 1, "e": "chemotherapy — неисчисляемое: артикль не нужен, если речь о методе в целом."}, {"q": "We found a tumour. ___ tumour is rather large.", "opts": ["A", "The"], "c": 1, "e": "Повторное упоминание — the: понятно, о каком именно образовании речь."}, {"q": "___ doctor has referred me to a different department.", "opts": ["The", "A"], "c": 0, "e": "Речь о конкретном докторе, известном обоим собеседникам, — the."}, {"q": "She has got ___ cancer.", "opts": ["—", "a"], "c": 0, "e": "cancer — неисчисляемое название болезни: без артикля."}, {"q": "There were ___ sores on his leg.", "opts": ["—", "a"], "c": 0, "e": "Существительное во множественном числе при первом упоминании — без артикля: There were sores…"}]}, {"title": "B. Введите a, an, the или дефис (—), если артикль не нужен", "type": "gap", "items": [{"q": "They performed ___ biopsy under local anaesthetic.", "a": ["a"], "e": "Первое упоминание исчисляемого в ед. числе — a (biopsy — согласный звук)."}, {"q": "___ chemotherapy she received last year was very effective.", "a": ["the"], "e": "Речь о конкретном курсе (уточнение «she received last year») — the."}, {"q": "___ cancer is more common in older people.", "a": ["-", "\u2014", "no article", "none", "x"], "e": "Речь о раке как явлении в целом, существительное неисчисляемое — без артикля."}, {"q": "I've got ___ headache.", "a": ["a"], "e": "Исчисляемое ед. число, первое упоминание — a."}, {"q": "Patients with ___ diabetes need regular check-ups.", "a": ["-", "\u2014", "no article", "none", "x"], "e": "Названия болезней (diabetes) обычно без артикля."}, {"q": "___ surgeon who operated on her is very experienced.", "a": ["the"], "e": "Придаточное-определение (who operated on her) делает существительное конкретным — the."}, {"q": "It was ___ emergency referral.", "a": ["an"], "e": "a/an по звуку: emergency начинается с гласного звука → an."}]}]}, {"id": 8, "ico": "\ud83c\udfaf", "title": "Explaining purpose and cause", "ru": "Цель и причина", "expl": "<p><b>Цель:</b> <i>to + инфинитив</i> (<i>He stayed off work to recover from his operation</i>); <b>in order (not) to + инфинитив</b> — сильнее/формальнее (<i>in order to bring his temperature down; in order not to make the side effects worse</i>); <b>so (that) + clause</b>.</p>\n<p><b>Причина:</b> <i>because / since / as + clause</i>; <i>Because of / Due to / Owing to / As a result of + существительное</i>; <i>The reason for + существительное</i>; <i>which results in + существительное</i>.</p>", "ex": [{"title": "A. Выберите правильный вариант", "type": "choice", "items": [{"q": "He stayed off work for six weeks ___ from his operation.", "opts": ["to recover", "for to recover"], "c": 0, "e": "Цель — to + инфинитив. После for инфинитив с to не ставится."}, {"q": "You need to keep the room cool ___ bring his temperature down.", "opts": ["in order to", "in order for"], "c": 0, "e": "in order to + инфинитив — усиленная/формальная цель."}, {"q": "We will reduce the dosage ___ make the side effects worse.", "opts": ["in order not to", "to not"], "c": 0, "e": "Отрицательная цель — in order not to + инфинитив. Простое «to not» в формальном стиле не используется."}, {"q": "The operation was successful ___ the lesion was benign.", "opts": ["because", "because of"], "c": 0, "e": "because + clause (полное предложение: the lesion was benign); because of + существительное."}, {"q": "The reason ___ the increase in blood pressure is your stressful lifestyle.", "opts": ["for", "of"], "c": 0, "e": "Устойчивая связка: the reason <b>for</b> + существительное."}, {"q": "___ the result of the biopsy was inconclusive, they performed a second one.", "opts": ["Because", "Because of"], "c": 0, "e": "После because идёт целое предложение (the result … was inconclusive). Because of — только перед существительным."}, {"q": "He was getting headaches ___ his high blood pressure.", "opts": ["because of", "because"], "c": 0, "e": "Причина + существительное (his high blood pressure) — because of / due to / owing to / as a result of."}]}, {"title": "B. Вставьте подходящий союз или предлог", "type": "gap", "items": [{"q": "She stayed at home ___ look after her mother.", "a": ["to", "in order to", "so as to"], "e": "Цель перед инфинитивом: to / in order to / so as to + инфинитив."}, {"q": "The appointment was cancelled ___ the storm.", "a": ["because of", "due to", "owing to", "as a result of"], "e": "Причина + существительное: because of / due to / owing to / as a result of — все четыре подходят."}, {"q": "We had to repeat the test ___ the first result was inconclusive.", "a": ["because", "since", "as"], "e": "Причина + clause: because (самое частотное), since, as."}, {"q": "He takes the tablets ___ lower his blood pressure.", "a": ["to", "in order to", "so as to"], "e": "Цель: to / in order to / so as to + инфинитив."}, {"q": "___ to the heavy traffic, we arrived late.", "a": ["due", "owing"], "e": "due to / owing to + существительное — «из-за»."}, {"q": "Drink plenty of water ___ you don't get dehydrated.", "a": ["so", "so that"], "e": "so (that) + clause — «чтобы», цель с подлежащим: so that you don't get dehydrated."}]}]}];
+
+var STORE_KEY = 'grammarTrainer.v1';
+var progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { progress = {}; }
+
+function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+function saveAnswer(key, value){ if (!progress.ans) progress.ans = {}; progress.ans[key] = value; saveProgress(); }
+function norm(v){ return String(v).toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, ' ').trim(); }
+
+function itemAnswer(key){
+  var el = document.querySelector('[data-key="' + key + '"]');
+  if (!el) return '';
+  var radios = el.querySelectorAll('input[type="radio"]');
+  if (radios.length){
+    for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value;
+    return '';
+  }
+  var inp = el.querySelector('input.gap');
+  return inp ? inp.value : '';
+}
+
+function itemIsCorrect(key, item){
+  var v = itemAnswer(key);
+  if (item.type === 'choice') return v !== '' && v === item.opts[item.c];
+  if (v === '') return false;
+  var n = norm(v);
+  for (var i = 0; i < item.a.length; i++) if (n === norm(item.a[i])) return true;
+  return false;
+}
+
+function markItem(secIdx, exIdx, itIdx, revealed){
+  var s = SECTIONS[secIdx], ex = s.ex[exIdx], item = ex.items[itIdx];
+  var key = 's' + s.id + '-' + exIdx + '-' + itIdx;
+  var el = document.querySelector('[data-key="' + key + '"]');
+  if (!el) return;
+  var correct = itemIsCorrect(key, item);
+  el.classList.remove('ok', 'bad', 'revealed');
+  el.classList.add(revealed ? 'revealed' : (correct ? 'ok' : 'bad'));
+  var radios = el.querySelectorAll('input[type="radio"]');
+  for (var i = 0; i < radios.length; i++){
+    var lab = radios[i].parentNode;
+    lab.classList.remove('sel');
+    if (radios[i].checked) lab.classList.add('sel');
+  }
+}
+
+function checkExercise(secIdx, exIdx){
+  var s = SECTIONS[secIdx], ex = s.ex[exIdx];
+  var ok = 0, total = ex.items.length;
+  for (var i = 0; i < total; i++){
+    markItem(secIdx, exIdx, i, false);
+    if (itemIsCorrect('s' + s.id + '-' + exIdx + '-' + i, ex.items[i])) ok++;
+  }
+  var el = document.getElementById('score-s' + s.id + '-' + exIdx);
+  if (el){
+    el.textContent = ok + ' из ' + total + (ok === total ? ' — всё верно.' : '. Неверные подсвечены красным, под каждым — объяснение.');
+    el.style.color = ok === total ? 'var(--green)' : 'var(--red)';
+  }
+  updateThemeScore(s.id);
+}
+
+function revealExercise(secIdx, exIdx){
+  var s = SECTIONS[secIdx], ex = s.ex[exIdx];
+  for (var i = 0; i < ex.items.length; i++){
+    var key = 's' + s.id + '-' + exIdx + '-' + i;
+    var el = document.querySelector('[data-key="' + key + '"]');
+    var item = ex.items[i];
+    if (item.type === 'choice'){
+      var radios = el.querySelectorAll('input[type="radio"]');
+      for (var r = 0; r < radios.length; r++) radios[r].checked = radios[r].value === item.opts[item.c];
+    } else {
+      var inp = el.querySelector('input.gap');
+      if (inp) inp.value = item.a[0];
+    }
+    markItem(secIdx, exIdx, i, true);
+    saveAnswer(key, itemAnswer(key));
+  }
+  var el = document.getElementById('score-s' + s.id + '-' + exIdx);
+  if (el){
+    el.textContent = ex.items.length + ' из ' + ex.items.length + ' (ответы показаны).';
+    el.style.color = 'var(--teal)';
+  }
+  updateThemeScore(s.id);
+}
+
+function countTheme(secId){
+  var ok = 0, total = 0;
+  for (var si = 0; si < SECTIONS.length; si++){
+    if (SECTIONS[si].id !== secId) continue;
+    for (var ei = 0; ei < SECTIONS[si].ex.length; ei++){
+      var ex = SECTIONS[si].ex[ei];
+      for (var ii = 0; ii < ex.items.length; ii++){
+        total++;
+        if (itemIsCorrect('s' + secId + '-' + ei + '-' + ii, ex.items[ii])) ok++;
+      }
+    }
+  }
+  return {ok: ok, total: total};
+}
+
+function updateThemeScore(secId){
+  var st = countTheme(secId);
+  var t = document.getElementById('theme-score-' + secId);
+  if (t) t.textContent = 'Итог по теме: ' + st.ok + ' из ' + st.total;
+  var prev = progress[secId];
+  if (!prev || st.ok > prev.ok || st.total > prev.total){ progress[secId] = {ok: st.ok, total: st.total}; saveProgress(); }
+  var tab = document.getElementById('tab-' + secId);
+  if (tab){
+    var pct = st.total ? Math.round(100 * st.ok / st.total) : 0;
+    var bar = tab.querySelector('.pbar i');
+    if (bar) bar.style.width = pct + '%';
+  }
+  updateTotals();
+}
+
+function updateTotals(){
+  var ok = 0, total = 0;
+  for (var si = 0; si < SECTIONS.length; si++){
+    var st = countTheme(SECTIONS[si].id);
+    ok += st.ok; total += st.total;
+  }
+  var t = document.getElementById('totals');
+  t.innerHTML = '\ud83e\ude7a Общий результат: <b>' + ok + '</b> из <b>' + total + '</b>' + (total ? ' (' + Math.round(100 * ok / total) + '%)' : '');
+}
+
+function showSection(secId){
+  var secs = document.querySelectorAll('.section');
+  for (var i = 0; i < secs.length; i++) secs[i].style.display = (secs[i].id === 'sec-' + secId) ? '' : 'none';
+  var tabs = document.querySelectorAll('.tab');
+  for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', tabs[j].id === 'tab-' + secId);
+  try { localStorage.setItem(STORE_KEY + '.lastTab', String(secId)); } catch (e) {}
+}
+
+function build(){
+  var tabs = document.getElementById('tabs'), content = document.getElementById('content');
+  tabs.innerHTML = ''; content.innerHTML = '';
+  for (var si = 0; si < SECTIONS.length; si++){
+    var s = SECTIONS[si];
+
+    var tab = document.createElement('button');
+    tab.className = 'tab';
+    tab.id = 'tab-' + s.id;
+    tab.appendChild(document.createTextNode(s.ico + ' ' + s.title));
+    var tsmall = document.createElement('small');
+    tsmall.textContent = s.ru;
+    tab.appendChild(tsmall);
+    var pbar = document.createElement('div');
+    pbar.className = 'pbar';
+    var bar = document.createElement('i');
+    pbar.appendChild(bar);
+    tab.appendChild(pbar);
+    (function(id){ tab.onclick = function(){ showSection(id); }; })(s.id);
+    tabs.appendChild(tab);
+
+    var sec = document.createElement('section');
+    sec.className = 'section';
+    sec.id = 'sec-' + s.id;
+    sec.style.display = 'none';
+    var head = document.createElement('div');
+    head.className = 'head';
+    var h2 = document.createElement('h2');
+    h2.textContent = s.ico + ' ' + s.title;
+    head.appendChild(h2);
+    var ru = document.createElement('div');
+    ru.className = 'ru';
+    ru.textContent = s.ru;
+    head.appendChild(ru);
+    sec.appendChild(head);
+    var expl = document.createElement('div');
+    expl.className = 'expl-box';
+    expl.innerHTML = s.expl;
+    sec.appendChild(expl);
+
+    for (var ei = 0; ei < s.ex.length; ei++){
+      var ex = s.ex[ei];
+      var exDiv = document.createElement('div');
+      exDiv.className = 'ex';
+      var h3 = document.createElement('h3');
+      h3.textContent = ex.title + ' (' + ex.items.length + ')';
+      exDiv.appendChild(h3);
+      for (var ii = 0; ii < ex.items.length; ii++){
+        var item = ex.items[ii];
+        var key = 's' + s.id + '-' + ei + '-' + ii;
+        var itemDiv = document.createElement('div');
+        itemDiv.className = 'item';
+        itemDiv.setAttribute('data-key', key);
+        var num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = (ii + 1) + '.';
+        itemDiv.appendChild(num);
+        var q = document.createElement('span');
+        q.innerHTML = item.q.replace(/___/g, '&nbsp;');
+        itemDiv.appendChild(q);
+        if (ex.type === 'choice'){
+          var opts = document.createElement('div');
+          opts.className = 'opts';
+          for (var oi = 0; oi < item.opts.length; oi++){
+            var lab = document.createElement('label');
+            var radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = key;
+            radio.value = item.opts[oi];
+            (function(si2, ei2, ii2, k){ radio.onchange = function(){ markItem(si2, ei2, ii2, false); saveAnswer(k, radio.value); }; })(si, ei, ii, key);
+            lab.appendChild(radio);
+            lab.appendChild(document.createTextNode(' ' + item.opts[oi]));
+            opts.appendChild(lab);
+          }
+          itemDiv.appendChild(opts);
+          if (progress.ans && progress.ans[key]){
+            var rads = opts.querySelectorAll('input[type="radio"]');
+            for (var rr = 0; rr < rads.length; rr++) if (rads[rr].value === progress.ans[key]) rads[rr].checked = true;
+          }
+        } else {
+          var wrap = document.createElement('span');
+          wrap.className = 'input-wrapper';
+          var inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'gap';
+          (function(si2, ei2){ inp.onkeydown = function(e){ if (e.key === 'Enter') checkExercise(si2, ei2); }; })(si, ei);
+          (function(si2, ei2, ii2, k){ inp.oninput = function(){ markItem(si2, ei2, ii2, false); saveAnswer(k, inp.value); }; })(si, ei, ii, key);
+          wrap.appendChild(inp);
+          if (progress.ans && progress.ans[key]) inp.value = progress.ans[key];
+          itemDiv.appendChild(wrap);
+        }
+        var explEl = document.createElement('div');
+        explEl.className = 'explanation';
+        explEl.innerHTML = item.e;
+        itemDiv.appendChild(explEl);
+        exDiv.appendChild(itemDiv);
+      }
+      var scoreEl = document.createElement('div');
+      scoreEl.className = 'score';
+      scoreEl.id = 'score-s' + s.id + '-' + ei;
+      exDiv.appendChild(scoreEl);
+      var btns = document.createElement('div');
+      btns.className = 'btns';
+      var bCheck = document.createElement('button');
+      bCheck.className = 'primary';
+      bCheck.textContent = 'Проверить';
+      (function(si2, ei2){ bCheck.onclick = function(){ checkExercise(si2, ei2); }; })(si, ei);
+      var bAns = document.createElement('button');
+      bAns.textContent = 'Ответы';
+      (function(si2, ei2){ bAns.onclick = function(){ revealExercise(si2, ei2); }; })(si, ei);
+      btns.appendChild(bCheck); btns.appendChild(bAns);
+      exDiv.appendChild(btns);
+      sec.appendChild(exDiv);
+    }
+    var thScore = document.createElement('div');
+    thScore.className = 'theme-score';
+    thScore.id = 'theme-score-' + s.id;
+    sec.appendChild(thScore);
+    content.appendChild(sec);
+  }
+  for (var si3 = 0; si3 < SECTIONS.length; si3++){
+    var st0 = progress[SECTIONS[si3].id];
+    if (st0){
+      var tab0 = document.getElementById('tab-' + SECTIONS[si3].id);
+      if (tab0){
+        var pct0 = st0.total ? Math.round(100 * st0.ok / st0.total) : 0;
+        var bar0 = tab0.querySelector('.pbar i');
+        if (bar0) bar0.style.width = pct0 + '%';
+      }
+    }
+    updateThemeScore(SECTIONS[si3].id);
+  }
+  var last = null;
+  try { last = parseInt(localStorage.getItem(STORE_KEY + '.lastTab'), 10); } catch (e) {}
+  var found = false;
+  for (var si4 = 0; si4 < SECTIONS.length; si4++) if (SECTIONS[si4].id === last) found = true;
+  showSection(found ? last : SECTIONS[0].id);
+  updateTotals();
+}
+build();
+</script>
+</body>
+</html>
